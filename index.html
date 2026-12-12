@@ -203,7 +203,7 @@ function startGame(type){
   else if(type==='haunted'){lives=MAXLIVES;ghostN=1;hb=0;ghosts=[];shots=0;reloc=false;freezeT=0;nextFreeze=999;spawnGhost(true);}
   else if(type==='coop'){lives=COOP_LIVES;myMisses=0;teamScore=0;coopSeen={};timeLeft=60;pushPresence();}
   else if(type==='challenge'){lives=3;shareHint=false;}
-  else{timeLeft=60;}
+  else{timeLeft=60;lives=3;}
   snapHoop();axT=pickAnchor();ax=axT;
 }
 function snapHoop(){
@@ -379,6 +379,7 @@ function drawPart(p){
 function onScore(b){
   const swish=Math.abs(b.x-hoopX)<14;
   streak++;
+  if(gameType==='endless')lives=3;
   let pts=swish?3:2;
   if(streak>=3)pts+=1;
   score+=pts;
@@ -415,7 +416,7 @@ function onMiss(b){
   tone(220,140,0.1,'sine',0.08);
   pop(Math.max(50,Math.min(350,b.x)),hoopY+75,'MISS','#ff9a9a');
   if(gameType==='coop'){if(mode==='play'){myMisses++;flash=0.35;shake=7;buzz(60);pushPresence();}}
-  else if(gameType!=='endless'&&mode==='play'&&!pend){
+  else if(mode==='play'&&!pend){
     lives--;flash=0.35;shake=7;buzz(60);
     if(lives<=0){lives=0;finish(false);}
   }
@@ -746,6 +747,7 @@ function drawHUD(){
     text(rival?'BEAT '+rival.s:'CHALLENGE',200,40,20,'#ffd98a');
     if(rival)text(rival.n+' scored '+rival.s,200,66,12,'rgba(255,244,230,0.8)','center','700');
   }else{
+    for(let i=0;i<3;i++)heart(26+i*26,40,10,i<lives);
     text('∞',200,40,40,'#ffd98a');
     text('SPEED '+(level+1),200,72,14,'rgba(255,244,230,0.8)','center','700');
   }
