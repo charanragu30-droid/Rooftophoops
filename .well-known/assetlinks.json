@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.charanragu30_droid.twa",
+        "sha256_cert_fingerprints": ["D1:B0:F9:D2:3D:3A:C9:97:C1:57:38:16:10:41:84:71:12:BC:58:A5:69:5C:A2:D6:79:15:CA:A1:DA:9C:54:4B"]
+      }
+    }]
